@@ -28,9 +28,9 @@ Certifique-se de ter o [Docker](https://www.docker.com/) e o Docker Compose inst
 
 2.  Acesse a pasta do projeto:
 
-cd DesafioDocker
+   cd DesafioDocker
 
 Suba a infraestrutura completa com o Docker Compose:
 
-docker compose up --build
+   docker compose up --build
 
