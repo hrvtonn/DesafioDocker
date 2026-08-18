@@ -1,0 +1,108 @@
+services:
+  # ==============================
+  # BORRACHARIA
+  # ==============================
+  borracharia_db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: borracharia_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./borracharia/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d borracharia_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  borracharia_app:
+    build: ./borracharia
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - DB_HOST=borracharia_db
+      - DB_PORT=5432
+      - DB_USER=user
+      - DB_PASSWORD=password
+      - DB_NAME=borracharia_db
+      - PORT=3000
+    depends_on:
+      borracharia_db:
+        condition: service_healthy
+
+  # ==============================
+  # MERCADINHO
+  # ==============================
+  mercadinho_db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: mercadinho_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./mercadinho/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d mercadinho_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mercadinho_app:
+    build: ./mercadinho
+    restart: unless-stopped
+    ports:
+      - "3002:3000"
+    environment:
+      - DB_HOST=mercadinho_db
+      - DB_PORT=5432
+      - DB_USER=user
+      - DB_PASSWORD=password
+      - DB_NAME=mercadinho_db
+      - PORT=3000
+    depends_on:
+      mercadinho_db:
+        condition: service_healthy
+
+  # ==============================
+  # SORVETERIA
+  # ==============================
+  sorveteria_db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: sorveteria_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./sorveteria/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d sorveteria_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  sorveteria_app:
+    build: ./sorveteria
+    restart: unless-stopped
+    ports:
+      - "3003:3000"
+    environment:
+      - DB_HOST=sorveteria_db
+      - DB_PORT=5432
+      - DB_USER=user
+      - DB_PASSWORD=password
+      - DB_NAME=sorveteria_db
+      - PORT=3000
+    depends_on:
+      sorveteria_db:
+        condition: service_healthy
